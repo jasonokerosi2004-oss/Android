@@ -1,5 +1,6 @@
 import json
 import traceback
+from django.http import HttpResponse
 
 from django.contrib.auth.hashers import check_password, make_password
 from django.http import JsonResponse
@@ -73,3 +74,8 @@ def login_view(request):
             return JsonResponse({"status": "error", "message": str(e)}, status=400)
 
     return JsonResponse({"status": "error", "message": "Invalid method"}, status=405)
+
+
+
+def home_view(request):
+    return HttpResponse("<h1>Student Portal Backend API is Live & Running Successfully!</h1><p>Android App Backend is Connected to MySQL Database.</p>")
