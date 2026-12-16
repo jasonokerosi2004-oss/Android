@@ -1,8 +1,9 @@
-from django.urls import path
-from .views import register_view, login_view, home_view
+from django.contrib import admin
+from django.urls import path, include
+from api.views import home_view
 
 urlpatterns = [
-    path('', home_view, name='home'),
-    path('register/', register_view, name='register'),
-    path('login/', login_view, name='login'),
+    path('', home_view, name='home'),  # Root URL
+    path('admin/', admin.site.urls),
+    path('api/', include('api.urls')),
 ]
