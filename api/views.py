@@ -1,9 +1,8 @@
 import json
 import traceback
-from django.http import HttpResponse
 
 from django.contrib.auth.hashers import check_password, make_password
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import StudentUser
@@ -11,6 +10,12 @@ from .models import StudentUser
 
 @csrf_exempt
 def register_view(request):
+    if request.method == "GET":
+        return JsonResponse({
+            "status": "info",
+            "message": "Registration API endpoint is active and online. Send a POST request from the Android app with student data."
+        })
+
     if request.method == "POST":
         try:
             # Parse incoming JSON body from Android
@@ -45,11 +50,18 @@ def register_view(request):
         except Exception as e:
             traceback.print_exc()
             return JsonResponse({"status": "error", "message": str(e)}, status=400)
+            
     return JsonResponse({"status": "error", "message": "Invalid method"}, status=405)
 
 
 @csrf_exempt
 def login_view(request):
+    if request.method == "GET":
+        return JsonResponse({
+            "status": "info",
+            "message": "Login API endpoint is active and online. Send a POST request from the Android app with credentials."
+        })
+
     if request.method == "POST":
         try:
             data = json.loads(request.body)
@@ -74,7 +86,6 @@ def login_view(request):
             return JsonResponse({"status": "error", "message": str(e)}, status=400)
 
     return JsonResponse({"status": "error", "message": "Invalid method"}, status=405)
-
 
 
 def home_view(request):
