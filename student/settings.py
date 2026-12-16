@@ -80,7 +80,7 @@ DATABASES = {
         "NAME": os.environ.get("MYSQLDATABASE", os.environ.get("MYSQL_DATABASE", "android")),
         "USER": os.environ.get("MYSQLUSER", "root"),
         "PASSWORD": os.environ.get("MYSQLPASSWORD", os.environ.get("MYSQL_ROOT_PASSWORD", "jason")),
-        "HOST": os.environ.get("MYSQLHOST", "localhost"),
+        "HOST": os.environ.get("MYSQLHOST", "127.0.0.1"),  # Changed from localhost to 127.0.0.1
         "PORT": os.environ.get("MYSQLPORT", "3306"),
     }
 }
